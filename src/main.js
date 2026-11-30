@@ -12,8 +12,10 @@ document.getElementById('yearSpan').textContent = new Date().getFullYear();
 // Header: transparente sobre el hero, sólido al hacer scroll
 const header = document.getElementById('siteHeader');
 const hero = document.getElementById('inicio');
+const waFloat = document.getElementById('waFloat');
 new IntersectionObserver(([e]) => {
   header.dataset.scrolled = String(!e.isIntersecting);
+  waFloat.dataset.visible = String(!e.isIntersecting);
 }, { rootMargin: '-80px 0px 0px 0px', threshold: 0.02 }).observe(hero.querySelector('h1'));
 
 // Menú móvil
