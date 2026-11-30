@@ -464,17 +464,62 @@
   </section>
   </main>
 
-  <footer class="bg-petroleo-950 text-sal-300 pt-20 pb-10 overflow-hidden">
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="seam text-ambar-400/70 mb-10" aria-hidden="true"></div>
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-        <div>
-          <div class="text-white font-extrabold wide">ISG — INGENIERÍA Y SERVICIOS GENERALES</div>
-          <div class="text-sm text-sal-300/80 mt-1">“Construimos confianza en cada proyecto” · Rivadavia 320, Salta Capital</div>
+  <footer class="bg-petroleo-950 text-sal-300">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-20 lg:pt-24 pb-10">
+      <div class="grid gap-12 lg:grid-cols-12 pb-16 border-b border-white/10">
+        <div class="lg:col-span-5">
+          <a href="#inicio" class="inline-flex items-center gap-3.5" aria-label="ISG, volver al inicio">
+            <span class="relative w-12 h-10 rounded-md bg-petroleo-900 border border-white/15 flex items-center justify-center overflow-hidden">
+              <span class="font-extrabold text-white tracking-tight text-lg wide">ISG</span>
+              <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-ambar-400 [clip-path:polygon(0_0,100%_0,100%_100%)]"></span>
+              <span class="absolute bottom-1.5 inset-x-2 h-0.5 bg-ambar-400"></span>
+            </span>
+            <span class="text-white font-bold text-sm wide leading-tight">INGENIERÍA Y<br />SERVICIOS GENERALES</span>
+          </a>
+          <p class="display text-white text-3xl sm:text-4xl mt-10 max-w-[16ch]">“Construimos confianza en cada proyecto.”</p>
+          <div class="seam text-ambar-400 w-16 mt-8" aria-hidden="true"></div>
         </div>
-        <div class="text-sm text-sal-300/60">© <span id="yearSpan"></span> ISG. Todos los derechos reservados.</div>
+
+        <nav class="lg:col-span-2 lg:col-start-7" aria-label="Pie de página">
+          <h2 class="text-sm font-semibold text-salmuera-300 mb-5">Sitio</h2>
+          <ul class="space-y-3 text-[0.95rem]">
+            <li><a href="#empresa" class="hover:text-white transition-colors">La Empresa</a></li>
+            <li><a href="#soluciones" class="hover:text-white transition-colors">Soluciones</a></li>
+            <li><a href="#galeria" class="hover:text-white transition-colors">Obras</a></li>
+            <li><a href="#clientes" class="hover:text-white transition-colors">Clientes</a></li>
+            <li><a href="#calidad" class="hover:text-white transition-colors">Calidad</a></li>
+            <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="lg:col-span-4">
+          <h2 class="text-sm font-semibold text-salmuera-300 mb-5">Contacto</h2>
+          <ul class="space-y-3 text-[0.95rem]">
+            <li><a href="mailto:hugo@isg.com.ar" class="text-white hover:text-ambar-400 transition-colors">hugo@isg.com.ar</a></li>
+            <li><a href="tel:+5491141455798" class="text-white hover:text-ambar-400 transition-colors">+54 9 11 4145-5798</a></li>
+            <li><a href="https://wa.me/5491141455798" target="_blank" rel="noopener" class="hover:text-white transition-colors">WhatsApp</a></li>
+            <li class="pt-2"><a href="https://maps.google.com/?q=Rivadavia+320,+Salta,+Argentina" target="_blank" rel="noopener" class="hover:text-white transition-colors">Rivadavia 320<br />Salta Capital, Argentina</a></li>
+          </ul>
+          <dl class="mt-8 grid grid-cols-2 gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden text-sm">
+            <div class="bg-petroleo-950 p-4">
+              <dt class="text-sal-300/70 text-xs">Base operativa</dt>
+              <dd class="text-white font-semibold wide mt-1 tabular-nums">24°47′ S · 65°25′ O</dd>
+            </div>
+            <div class="bg-petroleo-950 p-4">
+              <dt class="text-sal-300/70 text-xs">Altura</dt>
+              <dd class="text-white font-semibold wide mt-1 tabular-nums">1.152 m s.n.m.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-      <div class="display text-white/[0.04] text-[28vw] leading-none mt-10 -mb-[5vw] select-none" aria-hidden="true">ISG</div>
+
+      <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-sal-300/60">
+        <p>© <span id="yearSpan"></span> ISG · Ingeniería y Servicios Generales. Todos los derechos reservados.</p>
+        <a href="#inicio" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+          Volver arriba
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
