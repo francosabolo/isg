@@ -12,4 +12,4 @@ npm run build    # genera dist/
 - `src/data.js` — galería de obras y listado de clientes por provincia
 - `public/img/` — fotos extraídas del brochure corporativo
 
-El formulario de contacto abre el cliente de correo con la consulta armada para `hugo@isg.com.ar` (todavía no hay backend).
+- `api/contact.js` — función de Vercel que envía las consultas del formulario por Resend a `hugo@isg.com.ar` (variables: `RESEND_API_KEY`, opcionales `CONTACT_TO` y `CONTACT_FROM`).

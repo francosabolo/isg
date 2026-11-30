@@ -88,25 +88,34 @@ filters.addEventListener('click', (e) => {
 });
 renderProjects();
 
-// Formulario: arma un email con los datos (no hay backend todavía)
+// Formulario: envía a /api/contact (Resend). Si falla, ofrece el email directo.
 const form = document.getElementById('quoteForm');
 const feedback = document.getElementById('formFeedback');
-form.addEventListener('submit', (e) => {
+const submitBtn = form.querySelector('button[type="submit"]');
+const OK_CLS = 'rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
+const ERR_CLS = 'rounded-xl p-4 text-sm font-medium bg-red-50 text-red-900 border border-red-200';
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(form));
-  const subject = `Consulta web – ${d.aplicacion} – ${d.empresa}`;
-  const body = [
-    `Nombre: ${d.nombre}`,
-    `Empresa: ${d.empresa}`,
-    `Email: ${d.email}`,
-    `Teléfono: ${d.telefono || '-'}`,
-    `Tipo de obra: ${d.aplicacion}`,
-    `Ubicación: ${d.ubicacion || '-'}`,
-    '',
-    'Alcance:',
-    d.detalle || '-',
-  ].join('\n');
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  feedback.textContent = `Gracias, ${d.nombre}. Se abrió su cliente de correo con la consulta lista para enviar a ${CONTACT_EMAIL}.`;
-  feedback.classList.remove('hidden');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando…';
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(d),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(out.error || 'Error al enviar');
+    feedback.className = OK_CLS;
+    feedback.textContent = `Gracias, ${d.nombre}. Recibimos su consulta y le responderemos a la brevedad.`;
+    form.reset();
+  } catch (err) {
+    feedback.className = ERR_CLS;
+    feedback.innerHTML = `${escapeHtml(err.message)} También puede escribirnos a <a class="underline font-bold" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Enviar consulta';
+  }
 });
