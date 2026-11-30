@@ -1,4 +1,4 @@
-import { gallery, projects, provinces } from './data.js';
+import { cases, exampleCase, gallery, projects, provinces } from './data.js';
 
 const CONTACT_EMAIL = 'hugo@isg.com.ar';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -106,6 +106,51 @@ document.getElementById('lightboxClose').addEventListener('click', () => lightbo
 lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) lightbox.close();
 });
+
+// Casos de obra: se muestran sólo si hay datos (en desarrollo, una ficha de ejemplo)
+const caseList = cases.length ? cases : import.meta.env.DEV ? [exampleCase] : [];
+if (caseList.length) {
+  const SPEC = [
+    ['Cliente', 'client'],
+    ['Ubicación', 'location'],
+    ['Año', 'year'],
+    ['Material', 'material'],
+    ['Altura', 'altitude'],
+    ['Plazo', 'duration'],
+    ['Alcance', 'scope'],
+  ];
+  document.getElementById('casos').classList.remove('hidden');
+  document.querySelectorAll('[data-cases-link]').forEach((a) => {
+    a.classList.remove('hidden');
+    if (a.closest('#mobileMenu')) a.classList.add('block');
+  });
+  document.getElementById('casesList').innerHTML = caseList
+    .map(
+      (c) => `
+      <article class="grid lg:grid-cols-12 gap-8 lg:gap-14 py-10 lg:py-14 border-b border-petroleo-950/15">
+        <div class="lg:col-span-6 relative overflow-hidden rounded-sm bg-petroleo-900 aspect-[16/10]">
+          <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+          ${c.area ? `<div class="absolute left-0 bottom-0 bg-petroleo-950 text-white px-5 py-4"><span class="display-num text-2xl sm:text-3xl text-ambar-400">${escapeHtml(c.area)}</span></div>` : ''}
+        </div>
+        <div class="lg:col-span-6 flex flex-col">
+          <h3 class="display text-2xl sm:text-3xl">${escapeHtml(c.title)}</h3>
+          ${c.highlight ? `<p class="text-petroleo-700 text-lg leading-relaxed mt-4 max-w-[60ch]">${escapeHtml(c.highlight)}</p>` : ''}
+          <dl class="grid grid-cols-2 gap-x-8 mt-8 border-t border-petroleo-950/15">
+            ${SPEC.filter(([, k]) => c[k])
+              .map(
+                ([label, k]) => `
+              <div class="py-3.5 border-b border-petroleo-950/15">
+                <dt class="text-xs font-semibold text-salmuera-600">${label}</dt>
+                <dd class="font-bold wide mt-0.5">${escapeHtml(c[k])}</dd>
+              </div>`
+              )
+              .join('')}
+          </dl>
+        </div>
+      </article>`
+    )
+    .join('');
+}
 
 // Clientes por provincia: registro de obras
 const filters = document.getElementById('provinceFilters');

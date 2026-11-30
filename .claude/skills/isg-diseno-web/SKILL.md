@@ -43,3 +43,7 @@ El sitio tiene que parecer hecho por un estudio de diseño, no por una plantilla
 ## Verificación
 
 Antes de dar por terminado un cambio visual: `npm run build`, levantar `npx vite preview` y sacar capturas de página completa en 1440 px y 390 px (Playwright con el Chrome del sistema). Revisar desbordes horizontales, cortes de texto y huecos en grillas.
+
+## Casos de obra
+
+La sección `#casos` se arma desde `cases` en `src/data.js` (los campos están documentados ahí). Con la lista vacía no se muestra en producción; en `npm run dev` aparece una ficha de ejemplo. La superficie va destacada sobre la foto, el resto en la ficha técnica. Sólo datos que ISG haya confirmado.

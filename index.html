@@ -38,6 +38,7 @@
         <a href="#empresa" class="hover:text-white transition-colors">La Empresa</a>
         <a href="#soluciones" class="hover:text-white transition-colors">Soluciones</a>
         <a href="#galeria" class="hover:text-white transition-colors">Obras</a>
+        <a href="#casos" data-cases-link class="hidden hover:text-white transition-colors">Casos</a>
         <a href="#clientes" class="hover:text-white transition-colors">Clientes</a>
         <a href="#calidad" class="hover:text-white transition-colors">Calidad</a>
         <a href="#contacto" class="px-5 py-2.5 rounded-md bg-ambar-400 hover:bg-ambar-500 text-petroleo-950 font-bold transition-colors">
@@ -56,6 +57,7 @@
       <a href="#empresa" class="block py-3 text-lg text-white font-semibold wide">La Empresa</a>
       <a href="#soluciones" class="block py-3 text-lg text-white font-semibold wide">Soluciones</a>
       <a href="#galeria" class="block py-3 text-lg text-white font-semibold wide">Obras</a>
+      <a href="#casos" data-cases-link class="hidden py-3 text-lg text-white font-semibold wide">Casos</a>
       <a href="#clientes" class="block py-3 text-lg text-white font-semibold wide">Clientes</a>
       <a href="#calidad" class="block py-3 text-lg text-white font-semibold wide">Calidad</a>
       <a href="#contacto" class="block mt-4 text-center py-3.5 rounded-md bg-ambar-400 text-petroleo-950 font-bold">Solicitar Cotización</a>
@@ -266,6 +268,24 @@
         </p>
       </div>
       <div id="galleryGrid" class="grid grid-flow-dense grid-cols-2 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[220px] lg:auto-rows-[240px] gap-2 sm:gap-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CASOS DE OBRA (se muestra cuando hay datos) ==================== -->
+  <section id="casos" class="hidden py-24 lg:py-36 bg-white">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid lg:grid-cols-12 gap-8 mb-14 lg:mb-20 items-end">
+        <div class="lg:col-span-7">
+          <span class="tag text-salmuera-600">Casos de obra</span>
+          <h2 class="display text-[1.85rem] sm:text-5xl xl:text-6xl mt-6">
+            Obras que hablan por nosotros
+          </h2>
+        </div>
+        <p class="lg:col-span-5 text-petroleo-700 text-lg leading-relaxed">
+          Superficie, material, altura y plazo de algunos de los proyectos que ejecutamos.
+        </p>
+      </div>
+      <div id="casesList" class="border-t border-petroleo-950"></div>
     </div>
   </section>
 
