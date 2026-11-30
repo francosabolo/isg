@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-petroleo-950: #07191e;
+  --color-petroleo-900: #0d2b33;
+  --color-petroleo-800: #143d48;
+  --color-petroleo-700: #1d5260;
+
+  --color-ambar-400: #fbbf24;
+  --color-ambar-500: #f59e0b;
+  --color-ambar-600: #d97706;
+
+  /* Línea roja del brochure */
+  --color-isg-rojo: #b3312c;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}

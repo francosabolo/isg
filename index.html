@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISG | Ingeniería y Servicios Generales — Geomembranas y Geosintéticos</title>
+  <meta name="description" content="ISG – Ingeniería y Servicios Generales. Más de 30 años y 25.000.000 m² instalados de geomembranas y geosintéticos para pozas de evaporación de litio, pilas de lixiviación, diques de relaves y obras hidráulicas. Base en Salta, Argentina." />
+  <meta property="og:title" content="ISG | Ingeniería y Servicios Generales" />
+  <meta property="og:description" content="Revestimientos impermeables y geomembranas para minería e industria. Más de 25.000.000 m² instalados." />
+  <meta property="og:image" content="/img/lagunas-evaporacion.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07191e" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-ambar-400 selection:text-slate-950">
+
+  <!-- ==================== NAVEGACIÓN ==================== -->
+  <header class="sticky top-0 z-50 bg-petroleo-950/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3.5">
+        <div class="relative w-12 h-10 rounded-lg bg-petroleo-900 border border-white/15 flex items-center justify-center overflow-hidden shadow-sm">
+          <span class="font-extrabold text-white tracking-tight text-lg">ISG</span>
+          <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-ambar-400 [clip-path:polygon(0_0,100%_0,100%_100%)]"></span>
+          <span class="absolute bottom-1.5 inset-x-2 h-0.5 bg-ambar-400"></span>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-white font-bold tracking-wide text-sm sm:text-base">INGENIERÍA Y SERVICIOS GENERALES</span>
+          <span class="block text-[11px] text-slate-400 uppercase tracking-widest">Geosintéticos &amp; Impermeabilización</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#empresa" class="hover:text-white transition">La Empresa</a>
+        <a href="#soluciones" class="hover:text-white transition">Soluciones</a>
+        <a href="#galeria" class="hover:text-white transition">Obras</a>
+        <a href="#clientes" class="hover:text-white transition">Clientes</a>
+        <a href="#calidad" class="hover:text-white transition">Calidad</a>
+        <a href="#contacto" class="px-5 py-2.5 rounded-lg bg-ambar-400 hover:bg-ambar-500 text-slate-950 font-bold transition shadow-sm">
+          Solicitar Cotización
+        </a>
+      </nav>
+
+      <button id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2.5 rounded-lg text-slate-200 hover:bg-white/10">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-petroleo-950 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#empresa" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">La Empresa</a>
+      <a href="#soluciones" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Soluciones</a>
+      <a href="#galeria" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Obras</a>
+      <a href="#clientes" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Clientes</a>
+      <a href="#calidad" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Calidad</a>
+      <a href="#contacto" class="block mt-3 text-center py-3 rounded-lg bg-ambar-400 text-slate-950 font-bold">Solicitar Cotización</a>
+    </div>
+    <div class="h-0.5 bg-isg-rojo/80"></div>
+  </header>
+
+  <main>
+  <!-- ==================== HERO ==================== -->
+  <section id="inicio" class="relative bg-petroleo-950 text-white overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/img/lagunas-evaporacion.jpg" alt="" class="w-full h-full object-cover object-center opacity-60" fetchpriority="high" />
+      <div class="absolute inset-0 bg-gradient-to-r from-petroleo-950 via-petroleo-950/75 to-petroleo-950/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-petroleo-950 via-transparent to-petroleo-950/50"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold tracking-wider uppercase text-ambar-400 mb-6">
+          <span class="w-2 h-2 rounded-full bg-ambar-400"></span>
+          Base en Salta · Especialistas en trabajos en altura
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] text-white mb-6">
+          Expertos en pozas de evaporación con liners y revestimientos impermeables.
+        </h1>
+
+        <p class="text-base sm:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl">
+          Más de <strong class="text-white font-semibold">30 años de experiencia</strong> y <strong class="text-white font-semibold">25.000.000 m² instalados</strong> de geomembranas y geosintéticos para litio, minería, industria y obras hidráulicas.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contacto" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-ambar-400 hover:bg-ambar-500 text-slate-950 font-bold text-base transition shadow-lg shadow-amber-500/10">
+            Solicitar Cotización Técnica
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="#galeria" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition backdrop-blur-sm">
+            Ver Obras Ejecutadas
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-petroleo-900/85 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6">
+          <div class="text-xl sm:text-2xl xl:text-3xl font-extrabold text-ambar-400 tracking-tight whitespace-nowrap">+25.000.000 m²</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Superficie instalada</div>
+        </div>
+        <div class="bg-petroleo-900/85 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">+30 años</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">De experiencia en el sector</div>
+        </div>
+        <div class="bg-petroleo-900/85 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">0,75 – 2,50 mm</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Espesores de geomembrana de línea</div>
+        </div>
+        <div class="bg-petroleo-900/85 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6">
+          <div class="text-2xl sm:text-3xl font-extrabold text-ambar-400 tracking-tight">GRI GM19</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Controles de calidad e ISO 9001</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LA EMPRESA ==================== -->
+  <section id="empresa" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-ambar-600">La Empresa</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-petroleo-950 mt-2 mb-5 leading-tight">
+            Ejecución confiable en las condiciones más exigentes de altura.
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+            <strong>Ingeniería y Servicios Generales (ISG)</strong> cuenta con más de 30 años de experiencia en el sector, con base en Salta, aportando todo su conocimiento sobre la instalación, procedimientos de control de calidad, equipos certificados y personal especialmente entrenado para trabajos de revestimientos impermeables con geomembrana en condiciones de altura.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed mb-8">
+            Mantenemos contacto y coordinación con fábricas de geomembrana en los distintos países de fabricación para los usos de cada proyecto.
+          </p>
+
+          <ul class="grid sm:grid-cols-2 gap-4">
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-petroleo-950 text-sm mb-1">Equipos de última generación</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Servicios de instalación con equipos de termofusión y extrusión con tecnología actual.</p>
+            </li>
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-petroleo-950 text-sm mb-1">Ingeniería de detalle</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Amplia experiencia en consultoría e ingeniería de detalle para la construcción de obras.</p>
+            </li>
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-petroleo-950 text-sm mb-1">La mayor gama de materiales</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Geomembranas y geosintéticos de distintos fabricantes, según lo que requiera cada obra.</p>
+            </li>
+            <li class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-petroleo-950 text-sm mb-1">Proyectos de litio</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Consultas, estudios de mercado, desarrollo, emprendimiento e inversión en el sector.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6">
+          <figure class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-petroleo-950">
+            <img src="/img/instalacion-salar.jpg" alt="Despliegue de geomembrana en un salar de la Puna" loading="lazy" class="w-full h-[380px] sm:h-[440px] object-cover opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-petroleo-950 via-petroleo-950/30 to-transparent"></div>
+            <figcaption class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
+              <p class="text-ambar-400 font-bold text-xs uppercase tracking-widest mb-1.5">Nuestro lema</p>
+              <p class="text-lg sm:text-xl font-bold leading-snug">“Construimos confianza en cada proyecto.”</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOLUCIONES ==================== -->
+  <section id="soluciones" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-ambar-600">Servicios de construcción</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-petroleo-950 mt-2 mb-4">
+          Soluciones integrales en impermeabilización
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          Desde la ingeniería de detalle y la coordinación con fábricas hasta la instalación en campo con controles de calidad documentados.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+          <div class="h-52 bg-petroleo-900 relative overflow-hidden">
+            <img src="/img/poza-evaporacion.jpg" alt="Poza de evaporación revestida con geomembrana" loading="lazy" class="w-full h-full object-cover opacity-85" />
+            <div class="absolute inset-0 bg-gradient-to-t from-petroleo-950/90 via-petroleo-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5">
+              <span class="px-2.5 py-1 rounded-md bg-ambar-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Especialidad</span>
+              <h3 class="text-xl font-bold text-white mt-2">Minería y Litio</h3>
+            </div>
+          </div>
+          <ul class="p-6 sm:p-7 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ambar-500 mt-2 shrink-0"></span><span><strong>Pozas de evaporación</strong> para proyectos mineros.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ambar-500 mt-2 shrink-0"></span><span><strong>Bases de pilas de lixiviación.</strong></span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ambar-500 mt-2 shrink-0"></span><span><strong>Diques de relaves.</strong></span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ambar-500 mt-2 shrink-0"></span><span><strong>Consultoría y desarrollo</strong> de proyectos en el sector del litio.</span></li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+          <div class="h-52 bg-petroleo-900 relative overflow-hidden">
+            <img src="/img/canales.jpg" alt="Canal revestido con geomembrana" loading="lazy" class="w-full h-full object-cover opacity-85" />
+            <div class="absolute inset-0 bg-gradient-to-t from-petroleo-950/90 via-petroleo-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5">
+              <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">Infraestructura</span>
+              <h3 class="text-xl font-bold text-white mt-2">Obra Hidráulica y Civil</h3>
+            </div>
+          </div>
+          <ul class="p-6 sm:p-7 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Obras hidráulicas y presas.</strong></span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Reservorios</strong> para agua, riego y agua contra incendio.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Canales</strong> para conducción e irrigación.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Sistemas de protección contra erosión.</strong></span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Impermeabilización</strong> de túneles y pases de edificios.</span></li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+          <div class="h-52 bg-petroleo-900 relative overflow-hidden">
+            <img src="/img/depositos-seguridad.jpg" alt="Depósito de seguridad para residuos peligrosos" loading="lazy" class="w-full h-full object-cover opacity-85" />
+            <div class="absolute inset-0 bg-gradient-to-t from-petroleo-950/90 via-petroleo-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5">
+              <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white text-[11px] font-bold uppercase tracking-wider">Medio Ambiente</span>
+              <h3 class="text-xl font-bold text-white mt-2">Industria y Contención</h3>
+            </div>
+          </div>
+          <ul class="p-6 sm:p-7 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Rellenos sanitarios</strong> y rellenos de seguridad para residuos peligrosos.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Cubiertas flotantes</strong> para almacenamiento (agua, tratamientos anaeróbicos, etc.).</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Lagunas</strong> de efluentes, vinaza, sedimentación y petróleo / agua de inyección.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-petroleo-700 mt-2 shrink-0"></span><span><strong>Contención secundaria</strong> y protección contra derrames.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERÍA DE OBRAS ==================== -->
+  <section id="galeria" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-ambar-600">Obras ejecutadas</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-petroleo-950 mt-2 mb-4">
+          Experiencia en cada tipo de contención
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          Algunas de las tipologías de obra que ejecutamos en todo el país.
+        </p>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CLIENTES POR REGIÓN ==================== -->
+  <section id="clientes" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-ambar-600">Regiones · Obras completadas</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-petroleo-950 mt-2 mb-3">
+            Clientes y proyectos en todo el país
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            Proyectos de litio, operadoras mineras, constructoras e industrias que confiaron en ISG.
+          </p>
+        </div>
+        <div id="provinceFilters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar obras por provincia"></div>
+      </div>
+      <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CALIDAD Y FABRICANTES ==================== -->
+  <section id="calidad" class="py-20 lg:py-24 bg-petroleo-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-ambar-400">Calidad y fabricantes</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-5">
+            Controles de calidad y coordinación directa con fábricas.
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed mb-8">
+            Realizamos los controles de calidad conforme a las exigencias de <strong class="text-white">GRI GM19</strong> e <strong class="text-white">ISO 9001-2000</strong>, con personal entrenado y equipos certificados.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-ambar-400 font-extrabold text-lg">GRI GM19</div>
+              <div class="text-xs text-slate-300 mt-1">Especificación para uniones y soldaduras de geomembranas</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-ambar-400 font-extrabold text-lg">ISO 9001</div>
+              <div class="text-xs text-slate-300 mt-1">Gestión de calidad en los procesos de instalación</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-petroleo-900 border border-white/10 rounded-2xl p-6 sm:p-8">
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-5">
+              Fábricas de geomembrana con las que coordinamos
+            </h3>
+            <ul class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              <li class="h-16 rounded-xl bg-petroleo-950/90 border border-white/10 flex items-center justify-center font-extrabold tracking-wider text-white text-lg">GSE</li>
+              <li class="h-16 rounded-xl bg-petroleo-950/90 border border-white/10 flex items-center justify-center font-extrabold tracking-wider text-white text-lg">SOLMAX</li>
+              <li class="h-16 rounded-xl bg-petroleo-950/90 border border-white/10 flex items-center justify-center font-extrabold tracking-wider text-white text-lg">AGRU</li>
+              <li class="h-16 rounded-xl bg-petroleo-950/90 border border-white/10 flex items-center justify-center font-extrabold tracking-wider text-white text-lg">POLYTEX</li>
+              <li class="h-16 rounded-xl bg-petroleo-950/90 border border-white/10 flex items-center justify-center font-extrabold tracking-wider text-white text-lg">IPESA</li>
+              <li class="h-16 rounded-xl bg-ambar-400/10 border border-ambar-400/30 flex items-center justify-center font-bold text-ambar-400 text-xs text-center px-2">0,75 mm a 2,50 mm</li>
+            </ul>
+            <p class="text-xs text-slate-400 mt-5 leading-relaxed">
+              Contacto y coordinación con fábricas de geomembrana en sus distintos países de fabricación, según los usos de cada proyecto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO ==================== -->
+  <section id="contacto" class="py-20 lg:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-ambar-600">Contacto</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-petroleo-950 mt-2 mb-4">
+            Iniciemos la evaluación de su proyecto.
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed mb-8">
+            Envíenos superficie, ubicación y plazos estimados. Nuestro equipo técnico le responderá a la brevedad.
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-petroleo-950 text-ambar-400 flex items-center justify-center shrink-0 font-bold" aria-hidden="true">@</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Email</div>
+                <a href="mailto:hugo@isg.com.ar" class="text-base font-bold text-petroleo-950 hover:text-ambar-600 transition">hugo@isg.com.ar</a>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-petroleo-950 text-ambar-400 flex items-center justify-center shrink-0 font-bold text-xs" aria-hidden="true">Tel</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Teléfono / WhatsApp</div>
+                <a href="tel:+5491141455798" class="text-base font-bold text-petroleo-950 hover:text-ambar-600 transition">+54 9 11 4145-5798</a>
+                <a href="https://wa.me/5491141455798" target="_blank" rel="noopener" class="block text-sm font-semibold text-emerald-700 hover:text-emerald-800 mt-0.5">Escribir por WhatsApp →</a>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-petroleo-950 text-ambar-400 flex items-center justify-center shrink-0 font-bold text-xs" aria-hidden="true">NOA</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Dirección</div>
+                <a href="https://maps.google.com/?q=Rivadavia+320,+Salta,+Argentina" target="_blank" rel="noopener" class="text-base font-bold text-petroleo-950 hover:text-ambar-600 transition">Rivadavia 320, Salta Capital, Argentina</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="quoteForm" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Nombre y Apellido *</label>
+                <input id="nombre" name="nombre" type="text" required autocomplete="name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label for="empresa" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Empresa *</label>
+                <input id="empresa" name="empresa" type="text" required autocomplete="organization" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Email *</label>
+                <input id="email" name="email" type="email" required autocomplete="email" placeholder="nombre@empresa.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Teléfono / WhatsApp</label>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+54 9 ..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="aplicacion" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Tipo de obra</label>
+                <select id="aplicacion" name="aplicacion" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm bg-white">
+                  <option>Pozas de evaporación / Litio</option>
+                  <option>Pilas de lixiviación</option>
+                  <option>Diques de relaves</option>
+                  <option>Rellenos sanitarios / de seguridad</option>
+                  <option>Reservorios / Canales / Obra hidráulica</option>
+                  <option>Lagunas de efluentes / vinaza</option>
+                  <option>Cubiertas flotantes</option>
+                  <option>Túneles / Pases de edificios</option>
+                  <option>Control de erosión</option>
+                  <option>Consultoría / Ingeniería de detalle</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div>
+                <label for="ubicacion" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Ubicación de la obra</label>
+                <input id="ubicacion" name="ubicacion" type="text" placeholder="Ej. Salar del Rincón, Salta" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="detalle" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Alcance (m² estimados, espesor, modalidad)</label>
+              <textarea id="detalle" name="detalle" rows="4" placeholder="Indique si requiere provisión + instalación o solo instalación, superficie aproximada y fecha estimada..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-petroleo-800 focus:outline-none text-sm"></textarea>
+            </div>
+            <div id="formFeedback" class="hidden rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200" role="status"></div>
+            <button type="submit" class="w-full py-4 rounded-xl bg-petroleo-950 hover:bg-petroleo-800 text-white font-bold text-base transition cursor-pointer shadow-sm">
+              Enviar consulta
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="bg-petroleo-950 text-slate-400 border-t-2 border-isg-rojo/80 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="text-white font-extrabold tracking-wide">ISG — INGENIERÍA Y SERVICIOS GENERALES</div>
+        <div class="text-xs text-slate-400 mt-1">“Construimos confianza en cada proyecto” · Rivadavia 320, Salta Capital</div>
+      </div>
+      <div class="text-xs text-slate-500">© <span id="yearSpan"></span> ISG. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" class="m-auto max-w-5xl w-[calc(100%-2rem)] bg-transparent p-0 backdrop:bg-petroleo-950/90">
+    <figure class="relative">
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl" />
+      <figcaption id="lightboxCaption" class="text-center text-white font-bold uppercase tracking-wider text-sm mt-3"></figcaption>
+      <button type="button" id="lightboxClose" aria-label="Cerrar" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-petroleo-950 font-bold text-xl shadow-lg cursor-pointer">×</button>
+    </figure>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
