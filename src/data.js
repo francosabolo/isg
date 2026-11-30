@@ -17,26 +17,28 @@ export const gallery = [
 
 export const provinces = ['Salta', 'Jujuy', 'Catamarca', 'Tucumán', 'San Juan', 'Buenos Aires', 'Neuquén'];
 
+// Descripciones tomadas del prototipo de referencia (Gemini). Salvo Siderca, Línea E,
+// Hera Ailinco, Alumbrera Planta de filtros y Calsa, no figuran en el brochure: confirmar con ISG.
 export const projects = [
-  { province: 'Salta', client: 'Salar Rincón – ADY' },
-  { province: 'Salta', client: 'Salar Rincón – Puna Mining' },
-  { province: 'Salta', client: 'Salar Diablillos – Salta Exploraciones' },
-  { province: 'Jujuy', client: 'Salar Olaroz' },
-  { province: 'Jujuy', client: 'Mina Pirquitas' },
-  { province: 'Jujuy', client: 'Ledesma SAICC' },
-  { province: 'Catamarca', client: 'YMAD' },
-  { province: 'Catamarca', client: 'Minera Alumbrera' },
-  { province: 'Catamarca', client: 'Salar de Hombre Muerto – Livent' },
-  { province: 'Tucumán', client: 'Minera Alumbrera', detail: 'Planta de filtros' },
-  { province: 'Tucumán', client: 'Calsa', detail: 'Calicanto de Mesaza' },
-  { province: 'Buenos Aires', client: 'Lanxess' },
-  { province: 'Buenos Aires', client: 'Nestlé' },
+  { province: 'Salta', client: 'Salar Rincón – ADY', detail: 'Pozas de evaporación y revestimientos en altura' },
+  { province: 'Salta', client: 'Salar Rincón – Puna Mining', detail: 'Impermeabilización con liners en proyecto de litio' },
+  { province: 'Salta', client: 'Salar Diablillos – Salta Exploraciones', detail: 'Instalación de geomembrana en Puna' },
+  { province: 'Jujuy', client: 'Salar Olaroz', detail: 'Pozas de evaporación de litio en altura' },
+  { province: 'Jujuy', client: 'Mina Pirquitas', detail: 'Revestimientos impermeables en operación minera' },
+  { province: 'Jujuy', client: 'Ledesma SAICC', detail: 'Lagunas y canales industriales / vinaza' },
+  { province: 'Catamarca', client: 'Salar de Hombre Muerto – Livent', detail: 'Sistemas de contención para litio en altura' },
+  { province: 'Catamarca', client: 'Minera Alumbrera', detail: 'Impermeabilización de grandes superficies mineras' },
+  { province: 'Catamarca', client: 'YMAD', detail: 'Obras de revestimiento con geosintéticos' },
+  { province: 'San Juan', client: 'Minera Barrick Veladero', detail: 'Instalación certificada en alta cordillera' },
+  { province: 'San Juan', client: 'Minera Yamana Gualcamayo', detail: 'Pilas y contención minera' },
   { province: 'Buenos Aires', client: 'Siderca', detail: 'Depósito de polvos de acería' },
-  { province: 'Buenos Aires', client: 'Benito Roggio', detail: 'Ampliación de la línea E de subte' },
-  { province: 'Buenos Aires', client: 'Hera Ailinco', detail: 'Depósitos de residuos especiales' },
-  { province: 'San Juan', client: 'Minera Barrick Veladero' },
-  { province: 'San Juan', client: 'Minera Yamana Gualcamayo' },
-  { province: 'Neuquén', client: 'Servicios Ambientales del Neuquén SRL' },
+  { province: 'Buenos Aires', client: 'Benito Roggio – Subte Línea E', detail: 'Impermeabilización de túneles (Ampliación Línea E)' },
+  { province: 'Buenos Aires', client: 'Hera Ailinco', detail: 'Depósitos de seguridad para residuos especiales' },
+  { province: 'Buenos Aires', client: 'Nestlé', detail: 'Revestimiento y contención industrial' },
+  { province: 'Buenos Aires', client: 'Lanxess', detail: 'Impermeabilización industrial' },
+  { province: 'Tucumán', client: 'Minera Alumbrera – Planta de Filtros', detail: 'Contención e impermeabilización de planta' },
+  { province: 'Tucumán', client: 'Calsa – Calicanto de Mesaza', detail: 'Lagunas de tratamiento de efluentes' },
+  { province: 'Neuquén', client: 'Servicios Ambientales del Neuquén SRL', detail: 'Depósitos de seguridad y gestión ambiental' },
 ];
 
 /**
