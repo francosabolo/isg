@@ -1,4 +1,5 @@
 import { cases, exampleCase, gallery, projects, provinces } from './data.js';
+import { BASE, PINS, PROVINCES, VIEWBOX } from './argentina-map.js';
 
 const CONTACT_EMAIL = 'hugo@isg.com.ar';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -168,16 +169,73 @@ function renderProjects() {
     .join('');
 }
 
-filters.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-prov]');
-  if (!btn) return;
-  selected = btn.dataset.prov;
+// Mapa de obras (como el del brochure): un pin por provincia con obras
+const mapEl = document.getElementById('obrasMap');
+const withWorks = new Set(provinces);
+// CABA se pinta junto con Buenos Aires
+const provOf = (name) => (name === 'Ciudad Autónoma de Buenos Aires' ? 'Buenos Aires' : name);
+mapEl.innerHTML = `
+  <svg viewBox="${VIEWBOX}" class="h-full w-full lg:w-auto overflow-visible" role="group" aria-label="Mapa de Argentina con las provincias donde ISG ejecutó obras">
+    <g>
+      ${PROVINCES.map(([name, d, eo]) => {
+        const p = provOf(name);
+        const has = withWorks.has(p);
+        return `<path d="${d}" ${eo ? 'fill-rule="evenodd"' : ''} data-prov="${has ? p : ''}" class="map-prov ${has ? 'has-works' : ''}"><title>${escapeHtml(name)}</title></path>`;
+      }).join('')}
+    </g>
+    <g aria-hidden="true">
+      <circle cx="${BASE[0]}" cy="${BASE[1]}" r="11" class="fill-white stroke-ambar-500" stroke-width="5" />
+    </g>
+    <g>
+      ${Object.entries(PINS)
+        .map(
+          ([p, [x, y]]) => `
+        <g class="map-pin" data-prov="${p}" role="button" tabindex="0" aria-label="${p}: ${countBy(p)} obras" transform="translate(${x} ${y})">
+          <circle r="21" class="pin-dot" />
+          <text text-anchor="middle" dy="7.5" class="pin-num">${countBy(p)}</text>
+          <g class="pin-label">
+            <rect x="28" y="-17" rx="3" height="34" width="${p.length * 13 + 22}" />
+            <text x="39" dy="7">${p}</text>
+          </g>
+        </g>`
+        )
+        .join('')}
+    </g>
+  </svg>`;
+
+function select(prov) {
+  selected = prov === selected && prov !== 'Todas' ? 'Todas' : prov;
   filters.querySelectorAll('button').forEach((b) => {
-    const on = b === btn;
+    const on = b.dataset.prov === selected;
     b.setAttribute('aria-pressed', String(on));
     b.className = `${BTN} ${on ? BTN_ON : BTN_OFF}`;
   });
+  mapEl.querySelectorAll('[data-prov]').forEach((el) => {
+    el.classList.toggle('is-selected', el.dataset.prov !== '' && el.dataset.prov === selected);
+  });
+  mapEl.classList.toggle('has-selection', selected !== 'Todas');
+  toFront(mapEl.querySelector(`.map-pin[data-prov="${selected}"]`));
   renderProjects();
+}
+
+filters.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-prov]');
+  if (btn) select(btn.dataset.prov);
+});
+mapEl.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-prov]');
+  if (el && el.dataset.prov) select(el.dataset.prov);
+});
+// En SVG el último dibujado queda arriba: el pin activo pasa al frente
+const toFront = (pin) => pin && pin.parentNode.appendChild(pin);
+mapEl.addEventListener('pointerover', (e) => toFront(e.target.closest('.map-pin')));
+mapEl.addEventListener('focusin', (e) => toFront(e.target.closest('.map-pin')));
+mapEl.addEventListener('keydown', (e) => {
+  const pin = e.target.closest('.map-pin');
+  if (pin && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    select(pin.dataset.prov);
+  }
 });
 renderProjects();
 

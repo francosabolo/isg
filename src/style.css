@@ -214,3 +214,71 @@
   .wa-float { transition: opacity 0.2s; }
   .wa-float[data-visible="false"] { transform: none; }
 }
+
+/* ---------- Mapa de obras ---------- */
+.map-prov {
+  fill: rgb(6 24 29 / 0.07);
+  stroke: #fff;
+  stroke-width: 1.4;
+  transition: fill 0.25s;
+}
+.map-prov.has-works {
+  fill: rgb(79 192 179 / 0.45);
+  cursor: pointer;
+}
+.map-prov.has-works:hover,
+.map-prov.is-selected {
+  fill: var(--color-salmuera-600);
+}
+.has-selection .map-prov.has-works:not(.is-selected):not(:hover) {
+  fill: rgb(79 192 179 / 0.25);
+}
+.map-pin {
+  cursor: pointer;
+  outline: none;
+}
+.map-pin .pin-dot {
+  fill: var(--color-petroleo-950);
+  stroke: #fff;
+  stroke-width: 4;
+  transition: fill 0.2s;
+}
+.map-pin .pin-num {
+  fill: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  pointer-events: none;
+}
+.map-pin.is-selected .pin-dot,
+.map-pin:hover .pin-dot,
+.map-pin:focus-visible .pin-dot {
+  fill: var(--color-ambar-400);
+}
+.map-pin.is-selected .pin-num,
+.map-pin:hover .pin-num,
+.map-pin:focus-visible .pin-num {
+  fill: var(--color-petroleo-950);
+}
+.map-pin .pin-label {
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.map-pin .pin-label rect { fill: var(--color-petroleo-950); }
+.map-pin .pin-label text {
+  fill: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+.map-pin:hover .pin-label,
+.map-pin:focus-visible .pin-label,
+.map-pin.is-selected .pin-label {
+  opacity: 1;
+}
+.map-pin:hover,
+.map-pin:focus-visible,
+.map-pin.is-selected {
+  /* el pin activo queda por encima de los vecinos del NOA */
+  isolation: isolate;
+}
