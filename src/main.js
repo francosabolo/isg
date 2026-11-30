@@ -1,6 +1,7 @@
 import { gallery, projects, provinces } from './data.js';
 
 const CONTACT_EMAIL = 'hugo@isg.com.ar';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -8,24 +9,81 @@ const escapeHtml = (s) =>
 // Año actual
 document.getElementById('yearSpan').textContent = new Date().getFullYear();
 
+// Header: transparente sobre el hero, sólido al hacer scroll
+const header = document.getElementById('siteHeader');
+const hero = document.getElementById('inicio');
+new IntersectionObserver(([e]) => {
+  header.dataset.scrolled = String(!e.isIntersecting);
+}, { rootMargin: '-80px 0px 0px 0px', threshold: 0.02 }).observe(hero.querySelector('h1'));
+
 // Menú móvil
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
 const setMenu = (open) => {
   mobileMenu.classList.toggle('hidden', !open);
   menuBtn.setAttribute('aria-expanded', String(open));
+  if (open) header.dataset.scrolled = 'true';
 };
 menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
 mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-// Galería de obras + lightbox
+// Contador de m² instalados
+const counter = document.getElementById('m2Counter');
+const fmt = new Intl.NumberFormat('es-AR');
+if (counter && !reduceMotion) {
+  const target = Number(counter.dataset.target);
+  const duration = 2200;
+  const start = performance.now() + 900;
+  counter.textContent = '0';
+  const tick = (now) => {
+    const t = Math.min(1, Math.max(0, (now - start) / duration));
+    const eased = 1 - Math.pow(1 - t, 4);
+    counter.textContent = fmt.format(Math.round(target * eased));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// Videos: sólo se reproducen cuando están en pantalla
+const videos = [document.getElementById('heroVideo'), document.getElementById('qualityVideo')].filter(Boolean);
+if (reduceMotion) {
+  videos.forEach((v) => {
+    v.removeAttribute('autoplay');
+    v.pause();
+  });
+} else {
+  const vio = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.15 });
+  videos.forEach((v) => vio.observe(v));
+}
+
+// Galería de obras: mosaico + lightbox
+const SPANS = [
+  'col-span-2 row-span-2',
+  '',
+  '',
+  'row-span-2',
+  '',
+  'col-span-2 lg:col-span-1',
+  '',
+  'col-span-2',
+  '',
+  '',
+  'col-span-2 lg:col-span-1',
+  'col-span-2 lg:col-span-4',
+];
 const galleryGrid = document.getElementById('galleryGrid');
 galleryGrid.innerHTML = gallery
   .map(
     (g, i) => `
-    <button type="button" data-index="${i}" class="group relative aspect-[4/3] rounded-xl overflow-hidden bg-petroleo-900 text-left cursor-zoom-in">
-      <img src="/img/${g.file}" alt="${escapeHtml(g.title)}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-      <span class="absolute inset-x-0 bottom-0 bg-petroleo-950/85 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-2.5">${escapeHtml(g.title)}</span>
+    <button type="button" data-index="${i}" class="group relative overflow-hidden bg-petroleo-900 text-left cursor-zoom-in rounded-sm ${SPANS[i] || ''}">
+      <img src="/img/${g.file}" alt="${escapeHtml(g.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.05]" />
+      <span class="absolute inset-0 bg-gradient-to-t from-petroleo-950/85 via-petroleo-950/10 to-transparent"></span>
+      <span class="absolute left-4 right-4 bottom-3.5 text-white text-sm sm:text-base font-bold wide leading-tight">${escapeHtml(g.title)}</span>
     </button>`
   )
   .join('');
@@ -47,17 +105,20 @@ lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) lightbox.close();
 });
 
-// Clientes por provincia
+// Clientes por provincia: registro de obras
 const filters = document.getElementById('provinceFilters');
 const projectsGrid = document.getElementById('projectsGrid');
-const BTN_ON = 'bg-petroleo-950 text-white font-bold';
-const BTN_OFF = 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-semibold';
+const BTN = 'px-4 py-2 rounded-full text-sm transition-colors cursor-pointer border';
+const BTN_ON = 'bg-petroleo-950 border-petroleo-950 text-white font-semibold';
+const BTN_OFF = 'border-petroleo-950/20 text-petroleo-800 hover:border-petroleo-950 font-medium';
+const countBy = (p) => projects.filter((x) => x.province === p).length;
 let selected = 'Todas';
 
 filters.innerHTML = ['Todas', ...provinces]
   .map((p) => {
-    const label = p === 'Todas' ? `Todas (${projects.length})` : p;
-    return `<button type="button" data-prov="${p}" aria-pressed="${p === selected}" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer ${p === selected ? BTN_ON : BTN_OFF}">${label}</button>`;
+    const n = p === 'Todas' ? projects.length : countBy(p);
+    const on = p === selected;
+    return `<button type="button" data-prov="${p}" aria-pressed="${on}" class="${BTN} ${on ? BTN_ON : BTN_OFF}">${p} <span class="opacity-50 tabular-nums">${n}</span></button>`;
   })
   .join('');
 
@@ -66,10 +127,12 @@ function renderProjects() {
   projectsGrid.innerHTML = list
     .map(
       (p) => `
-      <div class="p-5 rounded-xl bg-white border border-slate-200/90 hover:border-petroleo-700/40 transition">
-        <span class="inline-block px-2.5 py-0.5 rounded-md bg-petroleo-950 text-ambar-400 text-[11px] font-bold uppercase tracking-wider mb-2">${escapeHtml(p.province)}</span>
-        <h3 class="font-bold text-petroleo-950 text-base">${escapeHtml(p.client)}</h3>
-        ${p.detail ? `<p class="text-xs text-slate-600 leading-relaxed mt-1">${escapeHtml(p.detail)}</p>` : ''}
+      <div class="py-5 border-b border-petroleo-950/15 flex items-baseline justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-lg wide leading-snug">${escapeHtml(p.client)}</h3>
+          ${p.detail ? `<p class="text-sm text-petroleo-700 mt-0.5">${escapeHtml(p.detail)}</p>` : ''}
+        </div>
+        <span class="text-xs font-semibold text-salmuera-600 whitespace-nowrap">${escapeHtml(p.province)}</span>
       </div>`
     )
     .join('');
@@ -82,7 +145,7 @@ filters.addEventListener('click', (e) => {
   filters.querySelectorAll('button').forEach((b) => {
     const on = b === btn;
     b.setAttribute('aria-pressed', String(on));
-    b.className = `px-3.5 py-2 rounded-lg text-xs sm:text-sm transition cursor-pointer ${on ? BTN_ON : BTN_OFF}`;
+    b.className = `${BTN} ${on ? BTN_ON : BTN_OFF}`;
   });
   renderProjects();
 });
@@ -92,11 +155,12 @@ renderProjects();
 const form = document.getElementById('quoteForm');
 const feedback = document.getElementById('formFeedback');
 const submitBtn = form.querySelector('button[type="submit"]');
-const OK_CLS = 'rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
-const ERR_CLS = 'rounded-xl p-4 text-sm font-medium bg-red-50 text-red-900 border border-red-200';
+const OK_CLS = 'p-4 text-sm font-medium bg-salmuera-300/20 text-petroleo-950 border-l-4 border-salmuera-600';
+const ERR_CLS = 'p-4 text-sm font-medium bg-red-50 text-red-900 border-l-4 border-isg-rojo';
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!form.reportValidity()) return;
   const d = Object.fromEntries(new FormData(form));
   submitBtn.disabled = true;
   submitBtn.textContent = 'Enviando…';
@@ -107,7 +171,7 @@ form.addEventListener('submit', async (e) => {
       body: JSON.stringify(d),
     });
     const out = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(out.error || 'Error al enviar');
+    if (!res.ok) throw new Error(out.error || 'No se pudo enviar la consulta.');
     feedback.className = OK_CLS;
     feedback.textContent = `Gracias, ${d.nombre}. Recibimos su consulta y le responderemos a la brevedad.`;
     form.reset();
