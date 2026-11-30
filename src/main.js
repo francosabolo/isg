@@ -63,7 +63,7 @@ if (reduceMotion) {
   videos.forEach((v) => vio.observe(v));
 }
 
-// Galería de obras: mosaico + lightbox
+// Galería de obras: mosaico
 const SPANS = [
   'col-span-2 row-span-2',
   '',
@@ -82,30 +82,13 @@ const galleryGrid = document.getElementById('galleryGrid');
 galleryGrid.innerHTML = gallery
   .map(
     (g, i) => `
-    <button type="button" data-index="${i}" class="group relative overflow-hidden bg-petroleo-900 text-left cursor-zoom-in rounded-sm ${SPANS[i] || ''}">
-      <img src="/img/${g.file}" alt="${escapeHtml(g.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.05]" />
+    <figure class="relative overflow-hidden bg-petroleo-900 rounded-sm ${SPANS[i] || ''}">
+      <img src="/img/${g.file}" alt="${escapeHtml(g.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
       <span class="absolute inset-0 bg-gradient-to-t from-petroleo-950/85 via-petroleo-950/10 to-transparent"></span>
-      <span class="absolute left-4 right-4 bottom-3.5 text-white text-sm sm:text-base font-bold wide leading-tight">${escapeHtml(g.title)}</span>
-    </button>`
+      <figcaption class="absolute left-4 right-4 bottom-3.5 text-white text-sm sm:text-base font-bold wide leading-tight">${escapeHtml(g.title)}</figcaption>
+    </figure>`
   )
   .join('');
-
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxCaption = document.getElementById('lightboxCaption');
-galleryGrid.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-index]');
-  if (!btn) return;
-  const g = gallery[Number(btn.dataset.index)];
-  lightboxImg.src = `/img/${g.file}`;
-  lightboxImg.alt = g.title;
-  lightboxCaption.textContent = g.title;
-  lightbox.showModal();
-});
-document.getElementById('lightboxClose').addEventListener('click', () => lightbox.close());
-lightbox.addEventListener('click', (e) => {
-  if (e.target === lightbox) lightbox.close();
-});
 
 // Casos de obra: se muestran sólo si hay datos (en desarrollo, una ficha de ejemplo)
 const caseList = cases.length ? cases : import.meta.env.DEV ? [exampleCase] : [];
